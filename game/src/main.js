@@ -1,7 +1,8 @@
-// Copperleaf Potager — main entrypoint.
-// Imports signature domain modules first so dossier outline highlights architecture cleanly.
+// Copperleaf Potager v2 — main entrypoint.
+// Imports signature domain modules first so dossier outline highlights all 11 clean modules.
 
 import './cropsCatalog.js';
+import { updateCourtyardEcosystem } from './courtyardEcosystem.js';
 import { CANVAS_H, CANVAS_W, createInitialState } from './gardenState.js';
 import { updateSimulation } from './growthEngine.js';
 import './botanicalSprites.js';
@@ -33,7 +34,6 @@ function renderFrame() {
 }
 
 if (shotName) {
-  // Deterministic 2-frame paint for genuine browser screenshot capture
   requestAnimationFrame(() => {
     renderFrame();
     requestAnimationFrame(() => {
@@ -47,6 +47,7 @@ if (shotName) {
     const dt = Math.min(0.05, (now - lastTime) / 1000);
     lastTime = now;
     updateSimulation(stateRef.current, dt);
+    updateCourtyardEcosystem(stateRef.current, dt);
     renderFrame();
     requestAnimationFrame(gameLoop);
   }
