@@ -1,0 +1,8 @@
+{
+  "shots": [
+    { "file": "01-sunlit-garden.jpg", "query": "?shot=cover" },
+    { "file": "02-spring-planting.jpg", "query": "?shot=planting" },
+    { "file": "03-summer-harvest.jpg", "query": "?shot=harvest" },
+    { "file": "04-twilight-ledger.jpg", "query": "?shot=ledger" }
+  ]
+}
